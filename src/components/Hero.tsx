@@ -1,4 +1,5 @@
 import React from 'react';
+import { Trophy } from 'lucide-react';
 import logo from '../assets/logo.png';
 
 const Hero: React.FC = () => {
@@ -43,32 +44,38 @@ const Hero: React.FC = () => {
                         </div>
 
                         <a
-                            href="/selected-participants"
+                            href="/winners"
                             className="block w-[min(92vw,430px)] lg:w-[480px] bg-white border-[3px] md:border-4 border-black p-3 md:p-4 shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] md:shadow-[10px_10px_0px_0px_rgba(0,0,0,1)] group cursor-pointer relative overflow-visible"
-                            aria-label="View final list of selected participants"
+                            aria-label="Check out the winners of SandBox v2.0"
                         >
+                            {/* Trophy sticker */}
+                            <div className="absolute -top-4 -left-3 md:-top-5 md:-left-4 z-20 bg-[#FFDE59] border-[3px] border-black p-1.5 md:p-2 rotate-[-10deg] shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] group-hover:rotate-[8deg] transition-transform duration-200">
+                                <Trophy className="w-6 h-6 md:w-8 md:h-8" strokeWidth={2.5} />
+                            </div>
+
                             {/* The main typographic block */}
                             <div className="flex flex-col relative z-10 font-black leading-[0.85] tracking-tighter text-right uppercase">
                                 <span className="text-2xl sm:text-3xl md:text-3xl lg:text-4xl text-black">
-                                    Final List
+                                    Check Out The
                                 </span>
-                                <span className="text-3xl sm:text-4xl md:text-4xl lg:text-5xl text-[#FFDE59]" style={{ WebkitTextStroke: '2px black' }}>
-                                    Participants
+                                <span className="text-4xl sm:text-5xl md:text-5xl lg:text-5xl text-[#FFDE59]" style={{ WebkitTextStroke: '2px black' }}>
+                                    Winners
                                 </span>
                                 <span className="text-xl sm:text-2xl md:text-2xl lg:text-3xl text-black mt-1">
-                                    Out Now!<span className="text-[#FF66C4]">.</span>
+                                    Of SandBox v2.0<span className="text-[#FF66C4]">!</span>
                                 </span>
                             </div>
 
-                            {/* Action sub-block attached to the bottom */}
-                            <div className="absolute bottom-2 left-3 md:bottom-3 md:left-4 bg-black text-white px-2 sm:px-3 md:px-3 py-1 sm:py-1.5 md:py-1.5 transform -rotate-2 border-2 border-transparent group-hover:border-[#FFDE59] transition-colors shadow-[3px_3px_0px_0px_rgba(255,102,196,1)] md:shadow-[4px_4px_0px_0px_rgba(255,102,196,1)] max-w-[85%]">
-                                <span className="font-bold text-[10px] sm:text-xs md:text-xs uppercase tracking-widest block animate-pulse whitespace-nowrap">
-                                    Ctrl+F Your Team, Legend
-                                </span>
+                            {/* Action sub-block */}
+                            <div className="flex justify-start mt-2">
+                                <div className="bg-black text-white px-2 sm:px-3 py-1 sm:py-1.5 transform -rotate-2 border-2 border-transparent group-hover:border-[#FFDE59] transition-colors shadow-[3px_3px_0px_0px_rgba(255,102,196,1)] md:shadow-[4px_4px_0px_0px_rgba(255,102,196,1)]">
+                                    <span className="font-bold text-[10px] sm:text-xs uppercase tracking-widest block animate-pulse whitespace-nowrap">
+                                        Results Are In →
+                                    </span>
+                                </div>
                             </div>
 
                             {/* Brutalist accents */}
-                            <div className="absolute top-2 left-2 w-2 h-2 bg-black rounded-full" />
                             <div className="absolute top-2 right-2 w-2 h-2 bg-black rounded-full" />
                         </a>
                     </div>

@@ -9,6 +9,7 @@ import FAQ from './components/FAQ';
 import Venue from './components/Venue';
 import Gallery from './components/Gallery';
 import Footer from './components/Footer';
+import V3Popup from './components/V3Popup';
 
 const App: React.FC = () => {
   return (
@@ -43,6 +44,7 @@ const App: React.FC = () => {
         </main>
         <Footer />
       </div>
+      <V3Popup />
     </div>
   );
 };

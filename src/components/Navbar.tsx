@@ -1,12 +1,13 @@
 import React, { useState } from 'react';
-import { Menu, X } from 'lucide-react';
+import { Menu, X, Trophy } from 'lucide-react';
 
 import logo from '../assets/logo.png';
 
 const Navbar: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
-  const isParticipantsPage = window.location.pathname.startsWith('/selected-participants');
-  const homePrefix = isParticipantsPage ? '/#' : '#';
+  const path = window.location.pathname;
+  const isSubPage = path.startsWith('/selected-participants') || path.startsWith('/winners');
+  const homePrefix = isSubPage ? '/#' : '#';
 
   const links = [
     { name: 'Home', href: `${homePrefix}hero` },
@@ -18,6 +19,7 @@ const Navbar: React.FC = () => {
     { name: 'FAQ', href: `${homePrefix}faq` },
     { name: 'Venue', href: `${homePrefix}venue` },
     { name: 'Selected Teams', href: '/selected-participants' },
+    { name: 'Winners', href: '/winners' },
   ];
 
   return (
@@ -28,16 +30,28 @@ const Navbar: React.FC = () => {
         </a>
 
         {/* Desktop Menu */}
-        <div className="hidden md:flex space-x-8">
-          {links.map((link) => (
-            <a
-              key={link.name}
-              href={link.href}
-              className="text-xl hover:text-pink-500 hover:underline decoration-4 underline-offset-4 transition-colors"
-            >
-              {link.name}
-            </a>
-          ))}
+        <div className="hidden md:flex items-center space-x-4 xl:space-x-6 whitespace-nowrap">
+          {links.map((link) =>
+            link.href === '/winners' ? (
+              <a
+                key={link.name}
+                href={link.href}
+                aria-current={path.startsWith('/winners') ? 'page' : undefined}
+                className="text-lg xl:text-xl bg-[#FFDE59] border-2 border-black px-2 -rotate-2 shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:rotate-0 hover:bg-[#FF66C4] transition-all inline-flex items-center gap-1"
+              >
+                <Trophy size={18} strokeWidth={3} />
+                {link.name}
+              </a>
+            ) : (
+              <a
+                key={link.name}
+                href={link.href}
+                className="text-lg xl:text-xl hover:text-pink-500 hover:underline decoration-4 underline-offset-4 transition-colors"
+              >
+                {link.name}
+              </a>
+            )
+          )}
           <a href="/brochure.pdf" download="SandBox_v2.0_Brochure.pdf" className="neo-button text-sm bg-blue-300">
             Brochure
           </a>
@@ -62,9 +76,13 @@ const Navbar: React.FC = () => {
             <a
               key={link.name}
               href={link.href}
-              className="text-2xl font-black uppercase hover:bg-[#FFDE59] transition-colors py-2 border-2 border-transparent hover:border-black"
+              className={`text-2xl font-black uppercase transition-colors py-2 border-2 ${link.href === '/winners'
+                ? 'bg-[#FFDE59] border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] inline-flex items-center justify-center gap-2'
+                : 'hover:bg-[#FFDE59] border-transparent hover:border-black'
+                }`}
               onClick={() => setIsOpen(false)}
             >
+              {link.href === '/winners' && <Trophy size={22} strokeWidth={3} />}
               {link.name}
             </a>
           ))}
