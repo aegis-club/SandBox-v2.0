@@ -122,26 +122,6 @@ const V3Popup: React.FC = () => {
             hackathon lands at DSCE, Bengaluru, in 2027.
           </p>
 
-          <div className="facts">
-            <div>
-              <b>24</b>
-              <span>Hours inside the sandbox</span>
-            </div>
-            <div>
-              <b>8</b>
-              <span>Security territories</span>
-            </div>
-            <div>
-              <b>2027</b>
-              <span>Dates to be announced</span>
-            </div>
-          </div>
-
-          <p className="status">
-            <i aria-hidden="true" />
-            Registration is not open yet.
-          </p>
-
           <div className="v3-pop__actions">
             <a className="btn btn--ink" href={V3_URL} target="_blank" rel="noopener noreferrer" onClick={writeSeen}>
               <span>Explore SandBox v3.0</span>

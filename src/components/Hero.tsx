@@ -156,7 +156,7 @@ const Hero: React.FC = () => {
 
                 {/* CTA Buttons */}
                 <div className="flex flex-col md:flex-row gap-4 md:gap-4 justify-center items-center animate-fade-in-up delay-5 mt-2 md:mt-2">
-                    {/* Apply with Devfolio - with cursive text and arrow */}
+                    {/* See projects on Devfolio - with cursive text and arrow */}
                     <div className="relative flex flex-col items-center">
                         {/* Cursive text + arrow above button */}
                         <div className="flex items-end gap-1 mb-1 md:mb-2">
@@ -164,7 +164,7 @@ const Hero: React.FC = () => {
                                 className="text-xl md:text-2xl transform -rotate-3 font-bold"
                                 style={{ fontFamily: "'Caveat', cursive" }}
                             >
-                                Apply with
+                                See projects
                             </span>
                             {/* Curved arrow pointing down */}
                             <svg
@@ -192,7 +192,7 @@ const Hero: React.FC = () => {
 
                         {/* Black Devfolio button */}
                         <a
-                            href="https://aegis-sandbox-v.devfolio.co/overview?slug=aegis-sandbox-v.devfolio.co"
+                            href="https://aegis-sandbox-v.devfolio.co/projects"
                             target="_blank"
                             rel="noopener noreferrer"
                             className="neo-button px-6 py-3 bg-black flex items-center justify-center hover:bg-gray-800 transition-colors h-14 w-[280px] md:w-auto"
